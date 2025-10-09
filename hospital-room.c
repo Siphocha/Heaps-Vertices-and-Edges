@@ -97,7 +97,7 @@ void removePatient(int severity) {
 
     heap[index] = heap[heapSize - 1];
     heapSize--;
-    maxHeapify(index);
+    maxHeaping(index);
 }
 
 void printHeap() {

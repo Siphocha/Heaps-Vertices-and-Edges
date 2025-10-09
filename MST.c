@@ -131,8 +131,6 @@ void getUserInput() {
     scanf("%d", &vertexCount);
     
     initializeMatrix();
-    
-    printf("\nEnter road connections (Enter -1 -1 -1 to stop):\n");
     printf("Format: Village1 Village2 Cost\n");
     
     int u, v, cost;
