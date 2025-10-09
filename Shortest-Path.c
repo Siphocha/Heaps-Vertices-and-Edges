@@ -12,7 +12,7 @@ struct Edge {
 
 void runningSample() {
     //The baseline and preferede run. It is positive ints here, negatives next stage.
-    printf("\nSAMPLE NETWORK FOR FUNCTIONALITY:\n");
+    printf("\nSAMPLE NETWORK FOR SHOWCASING:\n");
     int V = 6, E = 8;
     struct Edge edges[MAX] = {
         {0, 1, 4}, {0, 2, 2}, {1, 2, 1}, {1, 3, 5},
@@ -95,13 +95,14 @@ void runNegativeTest() {
         }
     }
 
-    printf("No negative cycle! WE ARE valid results:\n");
+    printf("No negative cycle! WE ARE valid!!!! results are:\n");
     for (i = 0; i < V; i++) {
         if (i == source) continue;
         printf("City %d: Cost=%d\n", i, dist[i]);
     }
 }
 
+//For custom running once 3 is pressed.
 void runCustom() {
     int V, E;
     struct Edge edges[MAX];

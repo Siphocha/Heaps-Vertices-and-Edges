@@ -60,24 +60,71 @@ void bfs(int start) {
         printf("\nMost at-risk contact: Employee %d (duration: %d min)\n",
                mostRisk, maxDur);
     } else {
-        printf("employee contacts not found", start);
+        printf("\nNo direct contacts for employees found... %d.\n", start);
+    }
+}
+
+void loadSampleData() {
+    n = 6; 
+    
+    //Initializing matrix with zeros
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            graph[i][j] = 0;
+        }
+    }
+    
+    //Ready made communication durations
+    graph[0][1] = 15;  //E0 - E1: 15 min
+    graph[0][2] = 30;  //E0 - E2: 30 min
+    graph[0][3] = 10;  //See the logic?
+    graph[1][4] = 25;  
+    graph[1][5] = 45;  
+    graph[2][5] = 20;  
+    graph[3][4] = 60; 
+    
+    //Making symmetric (undirected graph)
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            if (graph[i][j] > 0) {
+                graph[j][i] = graph[i][j];
+            }
+        }
     }
 }
 
 int main() {
     int i, j, suspect;
+    int choice;
 
-    printf("Enter number of employees (nodes): ");
-    scanf("%d", &n);
+    printf("Innput method:\n");
+    printf("1. Using sample data\n");
+    printf("Enter choice (1 or 2): ");
+    scanf("%d", &choice);
 
-    printf("\nEnter matrix of comm durations (0 if got none):\n");
-    for (i = 0; i < n; i++) {
-        for (j = 0; j < n; j++) {
-            scanf("%d", &graph[i][j]);
+    if (choice == 1) {
+        loadSampleData();
+        printf("\nSample data loaded up with %d employees.\n", n);
+        printf("Communication matrix:\n");
+        for (i = 0; i < n; i++) {
+            for (j = 0; j < n; j++) {
+                printf("%3d ", graph[i][j]);
+            }
+            printf("\n");
+        }
+    } else {
+        printf("Enter number of employees (our nodes): ");
+        scanf("%d", &n);
+
+        printf("\nEnter matrix of communication amount (duration):\n");
+        for (i = 0; i < n; i++) {
+            for (j = 0; j < n; j++) {
+                scanf("%d", &graph[i][j]);
+            }
         }
     }
 
-    printf("\nEnter employee ID (0 to %d): ", n - 1);
+    printf("\nEnter suspected employee ID (0 to %d): ", n - 1);
     scanf("%d", &suspect);
 
     bfs(suspect);
